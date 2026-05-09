@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refrigeração Sigo – Ar Condicionado com Instalação Inclusa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --green:  #1a7a35;
+      --green2: #22a048;
+      --orange: #f07800;
+      --orange2:#e06500;
+      --white:  #ffffff;
+      --bg:     #f6f6f6;
+      --dark:   #1c1c1c;
+      --gray:   #555;
+      --card-shadow: 0 4px 24px rgba(0,0,0,.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--dark); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 1000;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,.12);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 70px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 54px; width: auto; }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-logo-text span:first-child { font-size: 1.25rem; font-weight: 800; color: var(--orange); }
+    .nav-logo-text span:last-child  { font-size: .65rem; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a { text-decoration: none; font-weight: 600; font-size: .88rem; color: var(--dark); transition: color .2s; }
+    nav ul a:hover { color: var(--orange); }
+    .nav-wa {
+      background: #25d366; color: #fff; border: none;
+      padding: 9px 18px; border-radius: 50px; font-weight: 700; font-size: .85rem;
+      cursor: pointer; display: flex; align-items: center; gap: 7px; text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-wa:hover { background: #1bb855; }
+    .hamburger { display: none; font-size: 1.4rem; cursor: pointer; color: var(--orange); }
+    .mobile-menu {
+      display: none; flex-direction: column; background: #fff;
+      padding: 16px 5vw 20px; gap: 14px; border-top: 2px solid var(--orange);
+    }
+    .mobile-menu a { text-decoration: none; font-weight: 600; color: var(--dark); font-size: .95rem; }
+    .mobile-menu.open { display: flex; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #0e5224 60%, #0a3d1a 100%);
+      color: #fff; padding: 80px 5vw 70px;
+      display: flex; align-items: center; justify-content: space-between; gap: 40px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; right: -80px; top: -80px;
+      width: 420px; height: 420px; background: var(--orange);
+      border-radius: 50%; opacity: .12;
+    }
+    .hero::after {
+      content: ''; position: absolute; left: -60px; bottom: -60px;
+      width: 300px; height: 300px; background: var(--orange);
+      border-radius: 50%; opacity: .08;
+    }
+    .hero-text { max-width: 560px; z-index: 1; }
+    .hero-badge {
+      display: inline-block; background: var(--orange); color: #fff;
+      font-size: .75rem; font-weight: 700; padding: 5px 14px; border-radius: 50px;
+      margin-bottom: 18px; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.9rem); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+    .hero h1 span { color: var(--orange); }
+    .hero p { font-size: 1rem; opacity: .88; margin-bottom: 32px; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange); color: #fff; padding: 13px 28px;
+      border-radius: 50px; font-weight: 700; font-size: .95rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--orange2); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: #fff; padding: 13px 28px;
+      border-radius: 50px; font-weight: 700; font-size: .95rem;
+      text-decoration: none; border: 2px solid rgba(255,255,255,.5);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: border-color .2s, transform .15s;
+    }
+    .btn-secondary:hover { border-color: #fff; transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 32px; margin-top: 40px; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--orange); display: block; }
+    .stat-label { font-size: .72rem; opacity: .8; text-transform: uppercase; letter-spacing: .5px; }
+    .hero-img { z-index: 1; }
+    .hero-img img { width: 200px; filter: drop-shadow(0 8px 24px rgba(0,0,0,.3)); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 72px 5vw; }
+    .sec-header { text-align: center; margin-bottom: 48px; }
+    .sec-tag {
+      display: inline-block; background: rgba(240,120,0,.12); color: var(--orange);
+      font-size: .72rem; font-weight: 700; padding: 5px 14px; border-radius: 50px;
+      margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .sec-tag.green { background: rgba(26,122,53,.12); color: var(--green); }
+    .sec-header h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; color: var(--dark); }
+    .sec-header h2 span { color: var(--orange); }
+    .sec-header p { color: var(--gray); margin-top: 10px; font-size: .95rem; }
+
+    /* ── PRODUCTS ── */
+    #produtos { background: #fff; }
+    .product-selector {
+      background: var(--bg); border-radius: 20px; padding: 32px;
+      box-shadow: var(--card-shadow); max-width: 780px; margin: 0 auto 40px;
+    }
+    .selector-title {
+      font-size: 1rem; font-weight: 700; color: var(--green);
+      margin-bottom: 22px; display: flex; align-items: center; gap: 8px;
+    }
+    .selector-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+    .selector-group label {
+      display: block; font-size: .78rem; font-weight: 700;
+      color: var(--gray); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;
+    }
+    .selector-group select {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 2px solid #e0e0e0; font-family: 'Poppins', sans-serif;
+      font-size: .9rem; font-weight: 600; color: var(--dark);
+      background: #fff; cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%23f07800'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      transition: border-color .2s;
+    }
+    .selector-group select:focus { outline: none; border-color: var(--orange); }
+    .btn-wa-product {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; margin-top: 22px;
+      background: #25d366; color: #fff; padding: 14px;
+      border-radius: 12px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-wa-product:hover { background: #1bb855; transform: translateY(-2px); }
+    .product-preview {
+      max-width: 780px; margin: 0 auto;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      border-radius: 20px; padding: 28px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      color: #fff; box-shadow: var(--card-shadow);
+    }
+    .preview-info h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+    .preview-info p { font-size: .85rem; opacity: .85; }
+    .preview-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .badge {
+      background: rgba(255,255,255,.2); color: #fff;
+      padding: 4px 12px; border-radius: 50px; font-size: .72rem; font-weight: 700;
+    }
+    .preview-icon { font-size: 3rem; opacity: .6; }
+
+    /* Brand cards */
+    .brand-cards { display: flex; gap: 16px; max-width: 780px; margin: 28px auto 0; justify-content: center; flex-wrap: wrap; }
+    .brand-card {
+      background: #fff; border: 2px solid #eee; border-radius: 14px;
+      padding: 16px 28px; text-align: center; cursor: pointer;
+      transition: border-color .2s, transform .15s, box-shadow .2s;
+      font-weight: 700; font-size: .9rem; color: var(--dark);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand-card:hover, .brand-card.active {
+      border-color: var(--orange); color: var(--orange);
+      transform: translateY(-3px); box-shadow: 0 8px 20px rgba(240,120,0,.15);
+    }
+
+    /* ── SERVICES ── */
+    #servicos { background: var(--bg); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .service-card {
+      background: #fff; border-radius: 18px; padding: 32px 24px;
+      box-shadow: var(--card-shadow); text-align: center;
+      transition: transform .2s, box-shadow .2s;
+      border-top: 4px solid transparent;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.13); }
+    .service-card.green-top  { border-top-color: var(--green); }
+    .service-card.orange-top { border-top-color: var(--orange); }
+    .service-icon {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+    }
+    .icon-green  { background: rgba(26,122,53,.12);  color: var(--green); }
+    .icon-orange { background: rgba(240,120,0,.12); color: var(--orange); }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+    .service-card p  { font-size: .85rem; color: var(--gray); line-height: 1.6; }
+
+    /* ── AGENDAMENTO ── */
+    #agendar { background: linear-gradient(135deg, var(--orange) 0%, var(--orange2) 100%); color: #fff; }
+    .agendar-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .agendar-text h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 12px; }
+    .agendar-text p  { opacity: .9; font-size: .95rem; line-height: 1.6; max-width: 480px; }
+    .agendar-cards { display: flex; gap: 16px; flex-wrap: wrap; }
+    .agendar-card {
+      background: rgba(255,255,255,.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.3); border-radius: 14px;
+      padding: 20px 24px; min-width: 200px; cursor: pointer;
+      transition: background .2s, transform .15s; text-decoration: none; color: #fff;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .agendar-card:hover { background: rgba(255,255,255,.25); transform: translateY(-3px); }
+    .agendar-card i { font-size: 1.5rem; }
+    .agendar-card span { font-weight: 700; font-size: .9rem; }
+    .agendar-card small { opacity: .8; font-size: .75rem; }
+
+    /* ── SOBRE ── */
+    #sobre { background: #fff; }
+    .sobre-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .sobre-img-wrap { position: relative; }
+    .sobre-oval {
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      border-radius: 50%; width: 100%; padding-bottom: 100%;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sobre-oval-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; color: #fff; gap: 10px; padding: 30px;
+      text-align: center;
+    }
+    .sobre-oval-inner .big-num { font-size: clamp(3rem,8vw,5rem); font-weight: 800; color: var(--orange); line-height: 1; }
+    .sobre-oval-inner .big-label { font-size: .9rem; opacity: .9; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .sobre-oval-inner img { width: 60%; border-radius: 12px; }
+    .sobre-text h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 16px; }
+    .sobre-text h2 span { color: var(--orange); }
+    .sobre-text p { color: var(--gray); font-size: .93rem; line-height: 1.7; margin-bottom: 14px; }
+    .sobre-features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+    .feature-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--bg); border-radius: 10px; padding: 12px 14px;
+    }
+    .feature-item i { color: var(--green); font-size: 1rem; margin-top: 2px; }
+    .feature-item span { font-size: .83rem; font-weight: 600; color: var(--dark); }
+
+    /* ── MAPA ── */
+    #mapa { background: var(--bg); padding-bottom: 0; }
+    .mapa-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0; border-radius: 20px; overflow: hidden; box-shadow: var(--card-shadow); }
+    .mapa-info { background: linear-gradient(160deg, var(--green), #0d4d1e); color: #fff; padding: 48px 40px; }
+    .mapa-info h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 24px; }
+    .mapa-detail { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+    .mapa-detail i { font-size: 1.1rem; color: var(--orange); margin-top: 3px; min-width: 20px; }
+    .mapa-detail div strong { display: block; font-size: .85rem; margin-bottom: 2px; }
+    .mapa-detail div span { font-size: .82rem; opacity: .8; line-height: 1.5; }
+    .btn-mapa {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange); color: #fff;
+      padding: 12px 22px; border-radius: 50px;
+      font-weight: 700; font-size: .85rem; text-decoration: none;
+      margin-top: 12px; transition: background .2s;
+    }
+    .btn-mapa:hover { background: var(--orange2); }
+    .mapa-iframe iframe { width: 100%; height: 100%; min-height: 380px; border: none; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111; color: rgba(255,255,255,.7);
+      padding: 48px 5vw 24px;
+    }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    .footer-brand { display: flex; flex-direction: column; gap: 14px; }
+    .footer-brand img { height: 60px; width: auto; }
+    .footer-brand p { font-size: .83rem; line-height: 1.6; }
+    .footer-col h4 { font-size: .9rem; font-weight: 700; color: #fff; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul li a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .83rem; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-col .contact-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; font-size: .83rem; }
+    .footer-col .contact-item i { color: var(--orange); margin-top: 2px; min-width: 14px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: .78rem;
+    }
+    .footer-bottom span { color: rgba(255,255,255,.4); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      width: 60px; height: 60px; background: #25d366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; color: #fff; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,.45);
+      animation: wa-pulse 2s infinite;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    @keyframes wa-pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.45); }
+      50%       { box-shadow: 0 6px 36px rgba(37,211,102,.75); }
+    }
+    .wa-tooltip {
+      position: fixed; bottom: 34px; right: 100px; z-index: 9998;
+      background: #fff; color: var(--dark); padding: 8px 16px;
+      border-radius: 50px; font-size: .82rem; font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15); white-space: nowrap;
+      pointer-events: none; opacity: 0; transition: opacity .3s;
+    }
+    .wa-float:hover ~ .wa-tooltip,
+    .wa-float-wrap:hover .wa-tooltip { opacity: 1; }
+    .wa-float-wrap { position: fixed; bottom: 28px; right: 28px; z-index: 9999; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav ul, .nav-wa { display: none; }
+      .hamburger { display: block; }
+      .hero { flex-direction: column; text-align: center; padding: 60px 5vw 50px; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-img img { width: 140px; }
+      .selector-grid { grid-template-columns: 1fr; }
+      .sobre-inner { grid-template-columns: 1fr; }
+      .sobre-oval { max-width: 280px; margin: 0 auto; }
+      .mapa-inner { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .agendar-inner { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .product-selector { padding: 22px 16px; }
+      .product-preview { flex-direction: column; text-align: center; }
+      .sobre-features { grid-template-columns: 1fr; }
+      .brand-cards { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <img src="logo.png" alt="Refrigeração Sigo" onerror="this.style.display='none'" />
+    <div class="nav-logo-text">
+      <span>Sigo</span>
+      <span>Refrigeração</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#agendar">Agendar</a></li>
+    <li><a href="#sobre">Sobre Nós</a></li>
+    <li><a href="#mapa">Localização</a></li>
+  </ul>
+  <a href="https://wa.me/5545991332235?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20produtos%20e%20serviços%20da%20Refrigeração%20Sigo." target="_blank" class="nav-wa">
+    <i class="fab fa-whatsapp"></i> Fale Conosco
+  </a>
+  <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#produtos"  onclick="closeMobile()">Produtos</a>
+  <a href="#servicos" onclick="closeMobile()">Serviços</a>
+  <a href="#agendar"  onclick="closeMobile()">Agendar Higienização</a>
+  <a href="#sobre"    onclick="closeMobile()">Sobre Nós</a>
+  <a href="#mapa"     onclick="closeMobile()">Localização</a>
+  <a href="https://wa.me/5545991332235?text=Olá!%20Gostaria%20de%20mais%20informações." target="_blank" style="color:#25d366"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge"><i class="fas fa-snowflake"></i> &nbsp;Qualidade que você sente</div>
+    <h1>Climatize sua vida com <span>conforto e qualidade</span></h1>
+    <p>
+      Venda de ar condicionado com <strong>instalação inclusa</strong> e <strong>1 ano de garantia</strong>.
+      Higienização, manutenção e conserto de ar condicionado, geladeira, freezer e máquina de lavar.
+      Mais de 35 anos de experiência no mercado!
+    </p>
+    <div class="hero-btns">
+      <a href="#produtos" class="btn-primary"><i class="fas fa-shopping-cart"></i> Ver Produtos</a>
+      <a href="#agendar"  class="btn-secondary"><i class="fas fa-calendar-alt"></i> Agendar Serviço</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">35+</span><span class="stat-label">Anos no Mercado</span></div>
+      <div class="stat"><span class="stat-num">9k–60k</span><span class="stat-label">BTUs Disponíveis</span></div>
+      <div class="stat"><span class="stat-num">1 Ano</span><span class="stat-label">De Garantia</span></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="logo.png" alt="Refrigeração Sigo" onerror="this.style.display='none'" />
+  </div>
+</section>
+
+<!-- ══════════ PRODUTOS ══════════ -->
+<section id="produtos">
+  <div class="sec-header">
+    <div class="sec-tag"><i class="fas fa-snowflake"></i> Catálogo</div>
+    <h2>Nossos <span>Ar Condicionados</span></h2>
+    <p>Selecione a capacidade, modelo e marca desejados e fale direto no WhatsApp!</p>
+  </div>
+
+  <div class="product-selector">
+    <div class="selector-title"><i class="fas fa-sliders-h"></i> Escolha seu Ar Condicionado</div>
+    <div class="selector-grid">
+      <div class="selector-group">
+        <label><i class="fas fa-bolt"></i> Capacidade (BTUs)</label>
+        <select id="selBtu">
+          <option value="9.000">9.000 BTUs</option>
+          <option value="12.000">12.000 BTUs</option>
+          <option value="18.000">18.000 BTUs</option>
+          <option value="24.000">24.000 BTUs</option>
+          <option value="30.000">30.000 BTUs</option>
+          <option value="36.000">36.000 BTUs</option>
+          <option value="48.000">48.000 BTUs</option>
+          <option value="60.000">60.000 BTUs</option>
+        </select>
+      </div>
+      <div class="selector-group">
+        <label><i class="fas fa-thermometer-half"></i> Modelo</label>
+        <select id="selModelo">
+          <option value="Só Frio">Só Frio</option>
+          <option value="Quente e Frio (Q/F)">Quente e Frio (Q/F)</option>
+          <option value="Inverter Só Frio">Inverter Só Frio</option>
+          <option value="Inverter Quente e Frio">Inverter Quente e Frio</option>
+        </select>
+      </div>
+      <div class="selector-group">
+        <label><i class="fas fa-tag"></i> Marca</label>
+        <select id="selMarca">
+          <option value="TCL">TCL</option>
+          <option value="VIX">VIX</option>
+          <option value="Elgin">Elgin</option>
+        </select>
+      </div>
+    </div>
+    <a id="btnWaProduto" href="#" target="_blank" class="btn-wa-product">
+      <i class="fab fa-whatsapp" style="font-size:1.2rem"></i>
+      Pedir pelo WhatsApp
+    </a>
+  </div>
+
+  <div class="product-preview" id="productPreview">
+    <div class="preview-info">
+      <h3 id="previewTitle">TCL – 9.000 BTUs – Só Frio</h3>
+      <p id="previewDesc">Instalação inclusa · 1 ano de garantia · Entrega disponível</p>
+      <div class="preview-badges">
+        <span class="badge" id="badgeBtu">9.000 BTUs</span>
+        <span class="badge" id="badgeModelo">Só Frio</span>
+        <span class="badge" id="badgeMarca">TCL</span>
+        <span class="badge">Instalação Inclusa</span>
+        <span class="badge">1 Ano de Garantia</span>
+      </div>
+    </div>
+    <div class="preview-icon"><i class="fas fa-wind"></i></div>
+  </div>
+
+  <div class="brand-cards">
+    <div class="brand-card active" onclick="setBrand('TCL',this)">
+      <i class="fas fa-certificate" style="color:var(--orange)"></i> TCL
+    </div>
+    <div class="brand-card" onclick="setBrand('VIX',this)">
+      <i class="fas fa-certificate" style="color:var(--green)"></i> VIX
+    </div>
+    <div class="brand-card" onclick="setBrand('Elgin',this)">
+      <i class="fas fa-certificate" style="color:var(--orange)"></i> Elgin
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVIÇOS ══════════ -->
+<section id="servicos">
+  <div class="sec-header">
+    <div class="sec-tag green"><i class="fas fa-tools"></i> Serviços</div>
+    <h2>Tudo que você <span>precisa</span></h2>
+    <p>Soluções completas em climatização e eletrodomésticos</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card green-top">
+      <div class="service-icon icon-green"><i class="fas fa-plug"></i></div>
+      <h3>Venda com Instalação</h3>
+      <p>Compre seu ar condicionado conosco e receba com instalação inclusa. Trabalhamos com as melhores marcas do mercado.</p>
+    </div>
+    <div class="service-card orange-top">
+      <div class="service-icon icon-orange"><i class="fas fa-spray-can"></i></div>
+      <h3>Higienização de Ar Condicionado</h3>
+      <p>Limpeza profunda e higienização completa do seu ar condicionado para garantir saúde, qualidade do ar e eficiência.</p>
+    </div>
+    <div class="service-card green-top">
+      <div class="service-icon icon-green"><i class="fas fa-tint"></i></div>
+      <h3>Higienização de Máquina de Lavar</h3>
+      <p>Eliminamos fungos, bactérias e resíduos da sua máquina de lavar para roupas sempre limpas e sem odor.</p>
+    </div>
+    <div class="service-card orange-top">
+      <div class="service-icon icon-orange"><i class="fas fa-wrench"></i></div>
+      <h3>Manutenção e Conserto</h3>
+      <p>Reparo de ar condicionado, máquina de lavar, geladeira e freezer. Diagnóstico rápido e solução eficiente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AGENDAMENTO ══════════ -->
+<section id="agendar">
+  <div class="agendar-inner">
+    <div class="agendar-text">
+      <h2><i class="fas fa-calendar-check"></i> Agende sua Higienização</h2>
+      <p>
+        Mantenha seu ar condicionado e sua máquina de lavar sempre em perfeitas condições.
+        Escolha o serviço desejado e agende pelo WhatsApp de forma rápida e fácil!
+      </p>
+    </div>
+    <div class="agendar-cards">
+      <a href="https://wa.me/5545991332235?text=Olá!%20Gostaria%20de%20agendar%20uma%20higienização%20de%20ar%20condicionado.%20Podem%20me%20ajudar%20com%20horários%20disponíveis%3F" target="_blank" class="agendar-card">
+        <i class="fas fa-snowflake"></i>
+        <span>Higienização de Ar Condicionado</span>
+        <small>Clique para agendar pelo WhatsApp</small>
+      </a>
+      <a href="https://wa.me/5545991332235?text=Olá!%20Gostaria%20de%20agendar%20uma%20higienização%20da%20minha%20máquina%20de%20lavar.%20Podem%20me%20ajudar%20com%20horários%20disponíveis%3F" target="_blank" class="agendar-card">
+        <i class="fas fa-tint"></i>
+        <span>Higienização de Máquina de Lavar</span>
+        <small>Clique para agendar pelo WhatsApp</small>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SOBRE ══════════ -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-img-wrap">
+      <div class="sobre-oval">
+        <div class="sobre-oval-inner">
+          <img src="logo.png" alt="Refrigeração Sigo" onerror="this.style.display='none'" />
+          <span class="big-num">35+</span>
+          <span class="big-label">anos de experiência</span>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-text">
+      <div class="sec-tag" style="display:inline-block;margin-bottom:12px">Quem Somos</div>
+      <h2>Tradição e qualidade em <span>climatização</span></h2>
+      <p>
+        A <strong>Refrigeração Sigo</strong> está há mais de 35 anos no mercado oferecendo soluções completas
+        em climatização e eletrodomésticos para Boa Vista da Aparecida e região.
+      </p>
+      <p>
+        Vendemos ar condicionado com <strong>instalação totalmente inclusa</strong> e <strong>1 ano de garantia</strong>,
+        trabalhando com marcas de confiança como TCL, VIX e Elgin. Também realizamos higienização de
+        ar condicionado e máquina de lavar, além de manutenção e conserto de geladeira, freezer e outros equipamentos.
+      </p>
+      <p>
+        Nossa missão é oferecer <strong>conforto, qualidade e atendimento de excelência</strong>, com um time de
+        profissionais experientes e dedicados ao cliente.
+      </p>
+      <div class="sobre-features">
+        <div class="feature-item"><i class="fas fa-check-circle"></i><span>Instalação inclusa na compra</span></div>
+        <div class="feature-item"><i class="fas fa-check-circle"></i><span>1 ano de garantia</span></div>
+        <div class="feature-item"><i class="fas fa-check-circle"></i><span>Higienização profissional</span></div>
+        <div class="feature-item"><i class="fas fa-check-circle"></i><span>Manutenção e conserto</span></div>
+        <div class="feature-item"><i class="fas fa-check-circle"></i><span>Marcas TCL, VIX e Elgin</span></div>
+        <div class="feature-item"><i class="fas fa-check-circle"></i><span>35+ anos de experiência</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MAPA ══════════ -->
+<section id="mapa">
+  <div class="sec-header">
+    <div class="sec-tag"><i class="fas fa-map-marker-alt"></i> Localização</div>
+    <h2>Onde nos <span>encontrar</span></h2>
+  </div>
+  <div class="mapa-inner">
+    <div class="mapa-info">
+      <h2><i class="fas fa-store"></i> Nossa Loja</h2>
+      <div class="mapa-detail">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>
+          <strong>Endereço</strong>
+          <span>Rua Venceslau Perka, em frente à Polícia Militar<br>Boa Vista da Aparecida – PR</span>
+        </div>
+      </div>
+      <div class="mapa-detail">
+        <i class="fab fa-whatsapp"></i>
+        <div>
+          <strong>WhatsApp</strong>
+          <span>(45) 99133-2235</span>
+        </div>
+      </div>
+      <div class="mapa-detail">
+        <i class="fas fa-clock"></i>
+        <div>
+          <strong>Horário de Atendimento</strong>
+          <span>Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 12h</span>
+        </div>
+      </div>
+      <a href="https://maps.google.com/?q=Refrigeração+Sigo+Rua+Venceslau+Perka+Boa+Vista+da+Aparecida+PR" target="_blank" class="btn-mapa">
+        <i class="fas fa-directions"></i> Abrir no Google Maps
+      </a>
+    </div>
+    <div class="mapa-iframe">
+      <iframe
+        src="https://maps.google.com/maps?q=Rua+Venceslau+Perka+Boa+Vista+da+Aparecida+PR+Brasil&output=embed&z=15"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização Refrigeração Sigo">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Refrigeração Sigo" onerror="this.style.display='none'" />
+      <p>Mais de 35 anos levando conforto e qualidade para sua casa e empresa. Venda, instalação, higienização e manutenção de ar condicionado e eletrodomésticos.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Links Rápidos</h4>
+      <ul>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#agendar">Agendar Higienização</a></li>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#mapa">Localização</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <div class="contact-item"><i class="fab fa-whatsapp"></i><span>(45) 99133-2235</span></div>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Rua Venceslau Perka, em frente à PM<br>Boa Vista da Aparecida – PR</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Refrigeração Sigo. Todos os direitos reservados.</span>
+    <span>Desenvolvido com ❤️ para a Refrigeração Sigo</span>
+  </div>
+</footer>
+
+<!-- ══════════ WA FLOAT ══════════ -->
+<div class="wa-float-wrap">
+  <a class="wa-float" href="https://wa.me/5545991332235?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20produtos%20e%20serviços%20da%20Refrigeração%20Sigo." target="_blank" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <div class="wa-tooltip">Fale conosco agora!</div>
+</div>
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+  const WA_NUM = '5545991332235';
+
+  function buildWaLink(btu, modelo, marca) {
+    const msg = `Olá! Gostaria de comprar um Ar Condicionado *${marca}* de *${btu} BTUs* – modelo *${modelo}*. Podem me informar o valor e a disponibilidade?`;
+    return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function updateProduct() {
+    const btu    = document.getElementById('selBtu').value;
+    const modelo = document.getElementById('selModelo').value;
+    const marca  = document.getElementById('selMarca').value;
+
+    document.getElementById('previewTitle').textContent = `${marca} – ${btu} BTUs – ${modelo}`;
+    document.getElementById('badgeBtu').textContent    = `${btu} BTUs`;
+    document.getElementById('badgeModelo').textContent = modelo;
+    document.getElementById('badgeMarca').textContent  = marca;
+    document.getElementById('btnWaProduto').href = buildWaLink(btu, modelo, marca);
+  }
+
+  function setBrand(marca, el) {
+    document.querySelectorAll('.brand-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('selMarca').value = marca;
+    updateProduct();
+  }
+
+  document.getElementById('selBtu').addEventListener('change', updateProduct);
+  document.getElementById('selModelo').addEventListener('change', updateProduct);
+  document.getElementById('selMarca').addEventListener('change', updateProduct);
+  updateProduct();
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+</script>
+</body>
+</html>
